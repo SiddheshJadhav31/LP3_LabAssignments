@@ -1,0 +1,31 @@
+//SPDX-License-Identifier: UNLICENSED
+pragma solidity ^0.8.0;
+
+contract Bank{
+
+    address public accholder;
+    uint256 balance = 0;
+
+    constructor(){
+        accholder = msg.sender;
+    }
+
+    function withdraw(uint256 amnt) public {
+        require(msg.sender == accholder, " You are not the acc holder");
+        require(amnt <= balance, "You dont have sufficient funds");
+        require(balance > 0,"You dont have enough balance");
+
+        payable(msg.sender).transfer(amnt);
+        balance -= amnt;
+    }
+
+    function deposit()public payable {
+        require(msg.sender == accholder, " You are not the acc holder");
+        require(msg.value > 0, "Deposit value must be greater than 0");
+        balance += msg.value;
+    }
+
+    function showBalance() public view returns (uint256){
+        return balance;
+    }
+}

@@ -1,0 +1,51 @@
+//SPDX-License-Identifier: UNLICENSED
+pragma solidity ^0.8.0;
+contract StudentData{
+
+    struct Student{
+        string name;
+        uint256 roll_number;
+        string classroom;
+    }
+
+    Student[] public students;
+
+    event StudentAdded(string name, uint roll_number);
+    event FallBackCalled(address sender,uint256 amount, string message);
+
+    function addStudent(
+        string memory _name,
+        uint256 _roll_number,
+        string memory _classroom
+    ) public {
+        Student memory newStudent = Student({
+            name : _name,
+            roll_number : _roll_number,
+            classroom : _classroom
+            }
+        );
+
+        students.push(newStudent);
+        emit StudentAdded(_name, _roll_number);
+    }
+
+    function getTotalStudents() public view returns(uint256){
+        return students.length;
+    }
+
+    function getStudent(uint index) public view returns (string memory, uint256, string memory ){
+        Student memory student = students[index];
+        return (student.name, student.roll_number, student.classroom);
+    }
+
+    fallback() external payable{
+        emit FallBackCalled(msg.sender, msg.value, "Thank you for sending ether");
+    }
+
+    receive() external payable{}
+
+    function getContractBalance() public view returns (uint256){
+        return address(this).balance;
+    }
+
+}
